@@ -1,0 +1,27 @@
+{
+  "name": "chivalry-porting",
+  "version": "1.0.0",
+  "description": "Open-source CLI & Blender 4.2+ asset porting toolkit for local Chivalry 2 (Unreal Engine 4.25+) installations — inspired by FortnitePorting.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "chivalry-porting": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "detect": "node src/cli.mjs detect",
+    "setup": "node src/cli.mjs setup"
+  },
+  "keywords": [
+    "chivalry-2",
+    "unreal-engine",
+    "umodel",
+    "blender",
+    "gltf",
+    "3d-assets",
+    "porting"
+  ]
+}
