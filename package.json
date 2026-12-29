@@ -1,6 +1,6 @@
 {
   "name": "chivalry-porting",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open-source CLI & Blender 4.2+ asset porting toolkit for local Chivalry 2 (Unreal Engine 4.25+) installations — inspired by FortnitePorting.",
   "type": "module",
   "license": "MIT",

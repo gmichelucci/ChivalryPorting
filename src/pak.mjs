@@ -201,3 +201,37 @@ export function listPakAssets(inputPath, { category = 'all', query = '', limit =
     assets
   };
 }
+
+export function listPakMaps(inputPath, { query = '', limit = 0 } = {}) {
+  const resolved = resolveChivalryPaks(inputPath);
+  const tokens = String(query || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const maxItems = limit === 0 ? Infinity : Math.max(1, Number(limit) || 100);
+  const maps = [];
+  let totalMaps = 0;
+
+  for (const pak of resolved.paks) {
+    if (pak.encryptedIndex || pak.indexSize <= 0 || pak.indexSize > MAX_INDEX_BYTES) continue;
+    const fd = fs.openSync(pak.path, 'r');
+    try {
+      const buf = Buffer.alloc(pak.indexSize);
+      fs.readSync(fd, buf, 0, pak.indexSize, pak.indexOffset);
+      const hits = buf.toString('latin1').match(/[A-Za-z0-9_\/\.\-]{4,}\.umap/gi) || [];
+      totalMaps += hits.length;
+      for (const h of hits) {
+        const low = h.toLowerCase();
+        if (tokens.length && !tokens.every(t => low.includes(t))) continue;
+        if (maps.length < maxItems) maps.push(h);
+      }
+    } finally {
+      fs.closeSync(fd);
+    }
+  }
+
+  return {
+    gameRoot: resolved.gameRoot,
+    paksDir: resolved.paksDir,
+    totalMaps,
+    matched: maps.length,
+    maps
+  };
+}

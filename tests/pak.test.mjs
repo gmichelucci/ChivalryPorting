@@ -35,7 +35,8 @@ test('sanitizeAssetPath rejects traversal and CLI flag injection', () => {
   assert.throws(() => sanitizeAssetPath('-help'), /Invalid asset path/);
 });
 
-test('CLI help exits cleanly', () => {
+test('CLI help exits cleanly with v1.1.0 and maps command', () => {
   const out = execFileSync(process.execPath, ['src/cli.mjs', '--help'], { encoding: 'utf8' });
-  assert.match(out, /ChivalryPorting v1\.0\.0/);
+  assert.match(out, /ChivalryPorting v1\.1\.0/);
+  assert.match(out, /chivalry-porting maps/);
 });
