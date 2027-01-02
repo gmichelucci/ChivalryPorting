@@ -52,6 +52,10 @@ Chivalry 2 compresses skeletal animations (`AnimSequence`) with Unreal's **Anima
 3. Open the 3D Viewport sidebar (`N`) → **ChivalryPorting** tab.
 4. Choose your `./exports` folder to import meshes (and optionally select any exported `.umap` `.json` to place map actors in Blender).
 
+## Ready-Made Assets
+
+If you want the ready-made assets, send an email to **gf.michelucci@gmail.com**.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). `CUE4Parse.CLI` and `UE Viewer (UModel)` are downloaded separately from their official upstream releases under their respective licenses.
